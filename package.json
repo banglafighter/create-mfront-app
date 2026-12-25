@@ -1,6 +1,34 @@
 {
-  "name": "@mfront/libs-wrap",
+  "name": "create-mfront-app",
   "version": "0.0.1",
-  "main": "src/index.ts",
-  "types": "src/index.ts"
+  "description": "Project initialization and application scaffolding for MFront",
+  "license": "Apache-2.0",
+  "author": {
+    "name": "Bangla Fighter",
+    "url": "https://banglafighter.org"
+  },
+  "type": "module",
+  "packageManager": "pnpm@12.4.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json",
+    "test": "node --test",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "mfront-config": "workspace:*",
+    "typescript": "catalog:",
+    "@types/node": "catalog:"
+  },
+  "bin": {
+    "create-mfront-app": "./dist/index.js"
+  }
 }
